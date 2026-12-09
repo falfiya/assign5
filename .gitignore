@@ -1,2 +1,4 @@
 /.venv/
-/py/parquet/
+/py/parquet/*.parquet
+/py/ply/*.sqlite3
+__pycache__/
