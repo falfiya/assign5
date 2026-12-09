@@ -27,9 +27,9 @@ I'm gonna write really informally without using AI. At times, it may be useful f
   I'd like to note that GLM expresses an amusing personality; the above was left blank and I didn't explicitly request it be filled in. The avatar *was* my idea though. It's the personification of GLM on the Chinese internet. GLM 5.3-flash has native vision capabilities, so I wonder if staring at the picture elicited such a personality. What a strange world we live in...
 ]
 
-== Part 0: Features
+== Features
 
-What things are important in Chess? There are a lot of principles but among them are piece development, sound pawn structure, whether or not a piece is en prise, and king safety but how can we encode these things? Allow me to bring you to the table:
+What things are important in Chess? There many principles but among them are piece development, sound pawn structure, exchange of piece value, and king safety. What are these things and how can they be encoded?
 
 #table(columns: (45%, auto), stroke: none, inset: 0pt, column-gutter: 5pt)[
   #text(rgb("#069452"))[
@@ -113,18 +113,17 @@ The general label to predict is the Stockfish score of the position. `+1` means 
     #move(dx: -1em)[
       - *Side to Move* $ :: sans("Side")$
       - *Piece Development* $ :: sans("Side") × sans("Piece") → ℕ$
-      - *Sound Pawn Structure*
-        - *Pawn Isolation* $ :: sans("Side") × sans("File") → {0, 1, 2}$
-        - *Pawn Guard* $:: sans("Side") × sans("File") → {0, 1, 2}$
-        - *Pawn Advancement* $:: sans("Side") × sans("File") → ℕ$
+      - *Pawn Isolation* $ :: sans("Side") × sans("File") → {0, 1, 2}$
+      - *Pawn Guard* $:: sans("Side") × sans("File") → {0, 1, 2}$
+      - *Pawn Advancement* $:: sans("Side") × sans("File") → ℕ$
+      - *En Prise* $ :: sans("Side") × sans("Piece") → {0, 1}$
     ]
   ][
-  - *En Prise* $ :: sans("Side") × sans("Piece") → {0, 1}$
   - *Material* $ :: sans("Side") → ℕ$
-  - *King Safety*
-    - *King Visibility* $ :: sans("Side") → ℕ$
-    - *King in Check* $ :: sans("Side") → {0, 1}$
-  - *Castling Rights* $ :: sans("Side") → {0, 1} × {0, 1}$
+  - *King Visibility* $ :: sans("Side") → ℕ$
+  - *King in Check* $ :: sans("Side") → {0, 1}$
+  - *Short Castling Rights* $ :: sans("Side") → {0, 1}$
+  - *Long Castling Rights* $ :: sans("Side") → {0, 1}$
   ]
 
   #GLM[the castling rights feature was my idea. I remain entirely too pleased about it. zZ]
