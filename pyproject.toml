@@ -1,0 +1,16 @@
+[project]
+name = "assign5"
+version = "0.0.1"
+description = "Feeble Chess Engine"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+   "matplotlib>=3.11.2",
+   "numpy>=2.5.5",
+   "python-chess>=1.999",
+]
+
+[dependency-groups]
+dev = [
+   "ruff>=0.17.6",
+]
