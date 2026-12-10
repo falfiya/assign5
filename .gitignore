@@ -1,4 +1,5 @@
 /.venv/
 /py/parquet/*.parquet
-/py/ply/*.sqlite3
+/py/train_test_data/
 __pycache__/
+/node_modules/

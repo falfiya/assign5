@@ -1,0 +1,16 @@
+{
+   "name": "assign5-web",
+   "version": "0.0.1",
+   "description": "Feeble Chess Engine",
+   "main": "index.js",
+   "keywords": [],
+   "author": "",
+   "license": "ISC",
+   "packageManager": "pnpm@10.33.2",
+   "dependencies": {
+      "chess.ts": "^0.16.2"
+   },
+   "devDependencies": {
+      "esbuild": "^0.28.2"
+   }
+}
