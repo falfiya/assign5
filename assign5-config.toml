@@ -3,5 +3,22 @@ centipawn_cap = 40.0
 m0 = 50.0
 stockfish_limit = 12
 
-[train_test_data]
+[extraction]
+game_limit = 20000
+flush_every = 25
+vacuum_every = 10
 parquet_batch_size = 1000
+
+[data]
+train_split_percent = 80
+val_split_percent = 10
+
+[training]
+hidden_dim = 64
+epochs = 30
+learning_rate = 0.01
+batch_size = 1024
+nn_train_cap = 300000
+nn_seeds = 3
+gmm_components = [2, 5, 10, 20]
+gmm_restarts = 4
