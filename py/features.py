@@ -2,6 +2,7 @@ from dataclasses import dataclass
 
 import chess as ch
 import chess.engine as engi
+import config
 import util as u
 
 
@@ -117,11 +118,11 @@ class Scorer:
    Pass in `board` explicitly to score.
    """
 
-   MATE_FLOOR = 41.0
-   MATE_CEILING = 50.0
-   PAWN_CAP = 40.0
-   # pawn advantage capped at +/-40, forced mate in n -> 41 + 9/|n|
-   LIMIT = engi.Limit(depth=12)
+   PAWN_CAP = config.CENTIPAWN_CAP
+   M0 = config.M0
+   # pawn advantage capped at +/-cap; forced mate in n -> cap + (m0 - cap)/|n|,
+   # smooth and asymptotic to the cap
+   LIMIT = engi.Limit(depth=config.STOCKFISH_LIMIT)
 
    def __init__(self, engine: engi.SimpleEngine) -> None:
       # GLM says:
@@ -137,9 +138,9 @@ class Scorer:
       mate = white_relative.mate()
       centipawn_score = white_relative.score()
       if mate is not None:
-         magnitude = Scorer.MATE_FLOOR + (
-            Scorer.MATE_CEILING - Scorer.MATE_FLOOR
-         ) / max(1, abs(mate))  # mate in 0 = already mated: clamp to mate in 1
+         magnitude = Scorer.PAWN_CAP + (
+            (Scorer.M0 - Scorer.PAWN_CAP) / max(1, abs(mate))
+         )  # mate in 0 = already mated: clamp to mate in 1
          return magnitude if mate > 0 else -magnitude
       if centipawn_score is not None:
          return u.clamp(centipawn_score / 100, -Scorer.PAWN_CAP, Scorer.PAWN_CAP)

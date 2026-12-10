@@ -1,0 +1,7 @@
+[scoring]
+centipawn_cap = 40.0
+m0 = 50.0
+stockfish_limit = 12
+
+[train_test_data]
+parquet_batch_size = 1000
