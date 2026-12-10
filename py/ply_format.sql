@@ -3,9 +3,9 @@ create table ply(
    -- positions within one game are highly correlated (same opening, same plan,
    -- same players), so train/test splitting must happen BY GAME, never by ply --
    -- otherwise the test set leaks into train and the score lies. game_id is also
-   -- the unit of crash-resume ("extracted through game 4213") and of the Part 4
-   -- per-game error analysis.
-   game_id integer not null,
+   -- the unit of crash-resume (skip lichess ids already extracted) and of the
+   -- Part 4 per-game error analysis.
+   game_id text not null,
    -- 1-based ply within the game
    ply integer not null,
 

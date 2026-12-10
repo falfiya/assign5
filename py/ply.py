@@ -1,10 +1,11 @@
 from dataclasses import dataclass
 
+
 @dataclass(slots=True)
 class Ply:
    """One half-move's worth of extracted data. Mirrors table `ply` exactly."""
 
-   game_id: int
+   game_id: str  # lichess game id
    ply: int
    board: bytes  # board_blob.encode output
    eval: float
@@ -49,7 +50,7 @@ class Ply:
    iso_b_h: int
 
    # pawn guard :: side × file → ℕ
-   # (count of pawns guarding pawns on the file; 0 = no pawn)
+   # (count of pawns guarding pawns on the file; 0 = no pawn or no guards)
    grd_w_a: int
    grd_w_b: int
    grd_w_c: int
@@ -68,7 +69,7 @@ class Ply:
    grd_b_h: int
 
    # pawn advancement :: side × file → ℕ
-   # (rank of most advanced pawn, 1..7; 0 = no pawn)
+   # (rank of most advanced pawn from its own back rank, 2..7; 0 = no pawn)
    adv_w_a: int
    adv_w_b: int
    adv_w_c: int
