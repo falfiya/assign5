@@ -21,6 +21,8 @@ VAL_SPLIT_PERCENT = int(_DATA["val_split_percent"])
 assert TRAIN_SPLIT_PERCENT > 0
 assert VAL_SPLIT_PERCENT >= 0
 assert TRAIN_SPLIT_PERCENT + VAL_SPLIT_PERCENT <= 100
+WINSORIZE_CLIP = float(_DATA["winsorize_clip"])
+assert WINSORIZE_CLIP > 1
 
 _TRAINING = _TOML["training"]
 HIDDEN_DIM = int(_TRAINING["hidden_dim"])

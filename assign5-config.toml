@@ -12,6 +12,7 @@ parquet_batch_size = 1000
 [data]
 train_split_percent = 80
 val_split_percent = 10
+winsorize_clip = 10.0
 
 [training]
 hidden_dim = 64

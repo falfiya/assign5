@@ -1,0 +1,10 @@
+
+#chessground {
+   width: 480px;
+   height: 480px;
+}
+
+#features {
+   font-family: monospace;
+   margin-top: 8px;
+}

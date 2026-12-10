@@ -7,6 +7,7 @@ from pathlib import Path
 from types import TracebackType
 from typing import Literal
 
+import config
 import numpy as np
 from compression import zstd
 
@@ -27,8 +28,12 @@ FEATURE_COLUMNS: tuple[str, ...] = tuple(
 def split_of(game_id: str) -> Split:
    # base36 of the lichess id is a stable hash sqlite cannot express, so the
    # band assignment happens here, not in sql
-   band = int(game_id, 36) % 10
-   return "train" if band < 8 else "val" if band == 8 else "test"
+   band = int(game_id, 36) % 100
+   if band < config.TRAIN_SPLIT_PERCENT:
+      return "train"
+   if band < config.TRAIN_SPLIT_PERCENT + config.VAL_SPLIT_PERCENT:
+      return "val"
+   return "test"
 
 
 _INSERT_STMT = (
@@ -76,18 +81,31 @@ class PlyDB:
    def game_ids(self) -> set[str]:
       return {row[0] for row in self._conn.execute("select distinct game_id from ply")}
 
-   def load_split(self, split: Split) -> np.ndarray:
-      """Feature matrix for a split: rows = plies, columns = FEATURE_COLUMNS."""
+   def load_split(self, split: Split) -> tuple[np.ndarray, np.ndarray]:
+      """(features, evals) for a split: rows = plies, columns = FEATURE_COLUMNS.
+
+      Streams with fetchmany: a fetchall of a million rows materializes ~2.5 GB
+      of boxed python floats and gets the process jetsamed.
+      """
       columns = ", ".join(FEATURE_COLUMNS)
-      rows = self._conn.execute(f"select game_id, {columns} from ply").fetchall()
-      wanted = [row[1:] for row in rows if split_of(row[0]) == split]
-      return np.asarray(wanted, dtype=np.float32)
+      cursor = self._conn.execute(f"select game_id, {columns}, eval from ply")
+      xs: list[np.ndarray] = []
+      ys: list[np.ndarray] = []
+      while rows := cursor.fetchmany(50_000):
+         kept = [row for row in rows if split_of(row[0]) == split]
+         if kept:
+            xs.append(np.asarray([row[1:-1] for row in kept], dtype=np.float32))
+            ys.append(np.asarray([row[-1] for row in kept], dtype=np.float32))
+      return np.concatenate(xs), np.concatenate(ys)
 
    def commit(self) -> None:
       self._conn.commit()
 
    def rollback(self) -> None:
       self._conn.rollback()
+
+   def vacuum(self) -> None:
+      self._conn.execute("VACUUM")
 
    def flush(self) -> None:
       """Write the in-memory database back to the .zstd file."""
