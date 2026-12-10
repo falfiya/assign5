@@ -13,6 +13,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+   "pyarrow-stubs>=20.0.0.20260819",
    "pytest>=9.2.0",
    "ruff>=0.17.6",
 ]
